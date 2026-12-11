@@ -43,6 +43,7 @@ Review and accept Mojang's EULA before running a server. The Gradle run task sto
 ## Included features
 
 - Naturally generated loot chests provide separate, persistent loot inventories for each player. Chests with loot saved for multiple players require operator access and a second break attempt within 10 seconds; explosions cannot destroy chests with saved loot.
+- Cached chest inventories are stored in the local `plugins/YerCache/cached-chests.db` SQLite database. Paper loads the SQLite driver automatically; existing `cached-chests.yml` data is migrated on startup.
 - Runtime annotation-based registration for commands, events, tab completion, scheduled tasks, and recipe definitions.
 - A sample `/ping` command with the `/pong` alias, a player join welcome message, and a repeating example task.
 - Toast items and furnace/smoker recipes.

@@ -1,12 +1,13 @@
 package uk.laykon.yercache;
 
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
 import uk.laykon.yercache.autoreg.JRegistrar;
 import uk.laykon.yercache.types.CachedChestStore;
 
-import org.bukkit.configuration.InvalidConfigurationException;
 import java.io.IOException;
+import java.sql.SQLException;
 
 public final class Main extends JavaPlugin {
     private static Main instance;
@@ -18,7 +19,7 @@ public final class Main extends JavaPlugin {
         instance = this;
         try {
             cachedChestStore = new CachedChestStore(this);
-        } catch (IOException | InvalidConfigurationException exception) {
+        } catch (IOException | InvalidConfigurationException | SQLException exception) {
             getLogger().severe("Could not load cached chest data: " + exception.getMessage());
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -35,8 +36,13 @@ public final class Main extends JavaPlugin {
         if (cachedChestStore != null) {
             try {
                 cachedChestStore.saveAll();
-            } catch (IOException exception) {
+            } catch (SQLException exception) {
                 getLogger().severe("Could not save cached chest data: " + exception.getMessage());
+            }
+            try {
+                cachedChestStore.close();
+            } catch (SQLException exception) {
+                getLogger().severe("Could not close cached chest database: " + exception.getMessage());
             }
         }
         HandlerList.unregisterAll(this);

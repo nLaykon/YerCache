@@ -29,7 +29,7 @@ import uk.laykon.yercache.autoreg.JEvent;
 import uk.laykon.yercache.types.CachedChest;
 import uk.laykon.yercache.types.CachedChestStore;
 
-import java.io.IOException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -98,8 +98,8 @@ public final class CachedChestHandler {
         }
 
         try {
-            store.saveAll();
-        } catch (IOException exception) {
+            store.save(cachedChest);
+        } catch (SQLException exception) {
             Main.getInstance().getLogger().severe("Could not save cached chest loot: " + exception.getMessage());
             return;
         }
@@ -111,6 +111,18 @@ public final class CachedChestHandler {
     public void onChestPlace(BlockPlaceEvent event) {
         BlockState state = event.getBlockPlaced().getState();
         if (!(state instanceof Chest chest)) {
+            return;
+        }
+
+        InventoryHolder holder = chest.getInventory().getHolder();
+        if (holder instanceof DoubleChest doubleChest
+                && getChestBlocks(doubleChest).stream().anyMatch(this::hasCachedLoot)) {
+            event.setCancelled(true);
+            event.getPlayer().sendMessage(
+                    net.kyori.adventure.text.Component.text(
+                            "You cannot merge a chest with one containing cached player loot."
+                    )
+            );
             return;
         }
 
@@ -186,8 +198,11 @@ public final class CachedChestHandler {
             if (block.getState() instanceof Chest) {
                 return;
             }
-            store.remove(chestId);
-            saveChestData();
+            try {
+                store.remove(chestId);
+            } catch (SQLException exception) {
+                Main.getInstance().getLogger().severe("Could not remove broken chest data: " + exception.getMessage());
+            }
         });
     }
 
@@ -227,26 +242,22 @@ public final class CachedChestHandler {
 
     @JEvent
     public void onInventoryClose(InventoryCloseEvent event) {
-        if (event.getInventory().getHolder() instanceof CachedChest) {
-            save();
+        if (event.getInventory().getHolder() instanceof CachedChest cachedChest) {
+            save(cachedChest);
         }
     }
 
     private void saveNextTick(Inventory inventory) {
-        if (!(inventory.getHolder() instanceof CachedChest)) {
+        if (!(inventory.getHolder() instanceof CachedChest cachedChest)) {
             return;
         }
-        Bukkit.getScheduler().runTask(Main.getInstance(), this::save);
+        Bukkit.getScheduler().runTask(Main.getInstance(), () -> save(cachedChest));
     }
 
-    private void save() {
-        saveChestData();
-    }
-
-    private void saveChestData() {
+    private void save(CachedChest chest) {
         try {
-            Main.getInstance().getCachedChestStore().saveAll();
-        } catch (IOException exception) {
+            Main.getInstance().getCachedChestStore().save(chest);
+        } catch (SQLException exception) {
             Main.getInstance().getLogger().severe("Could not save cached chest contents: " + exception.getMessage());
         }
     }
@@ -294,6 +305,11 @@ public final class CachedChestHandler {
                 && lootable.getBlock().getState() instanceof Chest chest) {
             chests.add(chest);
         }
+    }
+
+    private boolean hasCachedLoot(Chest chest) {
+        return chest.getPersistentDataContainer().has(lootTableKey(), PersistentDataType.STRING)
+                || Main.getInstance().getCachedChestStore().getPlayerCount(chestId(chest)) > 0;
     }
 
     private NamespacedKey lootTableKey() {
