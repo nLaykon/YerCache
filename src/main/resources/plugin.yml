@@ -1,0 +1,9 @@
+name: Jade
+description: $description
+version: '${version}'
+
+main: uk.laykon.jade.Main
+api-version: '26.3'
+load: STARTUP
+
+authors: [ Laykon ]
