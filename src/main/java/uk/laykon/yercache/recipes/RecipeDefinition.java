@@ -1,4 +1,4 @@
-package uk.laykon.jade.recipes;
+package uk.laykon.yercache.recipes;
 
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;

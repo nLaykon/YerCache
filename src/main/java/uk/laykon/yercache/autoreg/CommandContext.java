@@ -1,4 +1,4 @@
-package uk.laykon.jade.autoreg;
+package uk.laykon.yercache.autoreg;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;

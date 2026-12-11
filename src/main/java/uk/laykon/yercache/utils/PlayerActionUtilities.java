@@ -1,4 +1,4 @@
-package uk.laykon.jade.utils;
+package uk.laykon.yercache.utils;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -6,7 +6,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.BlockVector;
-import uk.laykon.jade.types.VeinType;
+import uk.laykon.yercache.types.VeinType;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;

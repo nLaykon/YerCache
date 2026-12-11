@@ -1,4 +1,4 @@
-package uk.laykon.jade.utils;
+package uk.laykon.yercache.utils;
 
 import net.kyori.adventure.text.minimessage.MiniMessage;
 

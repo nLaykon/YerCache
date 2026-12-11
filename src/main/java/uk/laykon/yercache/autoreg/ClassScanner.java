@@ -1,4 +1,4 @@
-package uk.laykon.jade.autoreg;
+package uk.laykon.yercache.autoreg;
 
 import java.io.IOException;
 import java.net.JarURLConnection;
@@ -15,7 +15,7 @@ import java.util.jar.JarFile;
 final class ClassScanner {
     /*!
     For the majority of users of this template, you will never need to modify this class
-    it simply scans the classpath for classes that implement the JRegistrar interface.
+    it scans the classpath for classes under the package handled by the JRegistrar.
 
     Dont touch unless really needed.
      */

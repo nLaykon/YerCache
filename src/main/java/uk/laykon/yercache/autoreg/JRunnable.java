@@ -1,4 +1,4 @@
-package uk.laykon.jade.autoreg;
+package uk.laykon.yercache.autoreg;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

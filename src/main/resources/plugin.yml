@@ -1,8 +1,8 @@
-name: Jade
+name: YerCache
 description: $description
 version: '${version}'
 
-main: uk.laykon.jade.Main
+main: uk.laykon.yercache.Main
 api-version: '26.3'
 load: STARTUP
 

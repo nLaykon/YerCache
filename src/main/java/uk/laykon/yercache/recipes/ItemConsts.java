@@ -1,4 +1,4 @@
-package uk.laykon.jade.recipes;
+package uk.laykon.yercache.recipes;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -6,7 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.components.FoodComponent;
-import uk.laykon.jade.utils.NKeys;
+import uk.laykon.yercache.utils.NKeys;
 
 //!Contains all the items used in the plugin, add as you wish
 //!**Note** This includes experimental and unstable labeled components and such

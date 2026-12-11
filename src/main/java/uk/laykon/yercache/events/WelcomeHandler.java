@@ -1,10 +1,10 @@
-package uk.laykon.jade.events;
+package uk.laykon.yercache.events;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerJoinEvent;
-import uk.laykon.jade.autoreg.JEvent;
-import uk.laykon.jade.utils.Constants;
+import uk.laykon.yercache.autoreg.JEvent;
+import uk.laykon.yercache.utils.Constants;
 
 public class WelcomeHandler {
     @JEvent

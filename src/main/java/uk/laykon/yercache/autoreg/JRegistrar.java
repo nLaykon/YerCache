@@ -1,4 +1,4 @@
-package uk.laykon.jade.autoreg;
+package uk.laykon.yercache.autoreg;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.*;
@@ -9,7 +9,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.EventExecutor;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
-import uk.laykon.jade.recipes.RecipeDefinition;
+import uk.laykon.yercache.recipes.RecipeDefinition;
 
 import java.lang.reflect.*;
 import java.util.*;

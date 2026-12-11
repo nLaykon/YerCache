@@ -1,6 +1,6 @@
-package uk.laykon.jade.runnables;
+package uk.laykon.yercache.runnables;
 
-import uk.laykon.jade.autoreg.JRunnable;
+import uk.laykon.yercache.autoreg.JRunnable;
 
 public class ExampleRunnable {
     @JRunnable(delayTicks = 0, periodTicks = 100, async = false)

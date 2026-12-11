@@ -1,7 +1,7 @@
-package uk.laykon.jade.utils;
+package uk.laykon.yercache.utils;
 
 import org.bukkit.NamespacedKey;
-import uk.laykon.jade.Main;
+import uk.laykon.yercache.Main;
 
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;

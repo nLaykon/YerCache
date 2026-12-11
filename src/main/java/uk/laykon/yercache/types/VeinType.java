@@ -1,4 +1,4 @@
-package uk.laykon.jade.types;
+package uk.laykon.yercache.types;
 
 import org.bukkit.Tag;
 import org.bukkit.block.Block;

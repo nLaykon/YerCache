@@ -1,11 +1,11 @@
-package uk.laykon.jade.recipes;
+package uk.laykon.yercache.recipes;
 
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.*;
-import uk.laykon.jade.utils.Console;
-import uk.laykon.jade.utils.NKeys;
+import uk.laykon.yercache.utils.Console;
+import uk.laykon.yercache.utils.NKeys;
 
 import java.util.Set;
 
@@ -15,7 +15,7 @@ public class ManualRecipies {
 
             // Toast
             new SmokingRecipe(
-                    uk.laykon.jade.utils.NKeys.getKey("toast_smoker"),
+                    uk.laykon.yercache.utils.NKeys.getKey("toast_smoker"),
                     ItemConsts.toast(),
                     new RecipeChoice.ExactChoice(new ItemStack(Material.BREAD)),
                     1.0f,

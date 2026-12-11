@@ -1,6 +1,6 @@
-# Jade
+# YerCache
 
-Jade is a PaperMC plugin project and a small framework for building Paper plugins. The intended project version is Minecraft **26.2**. The other version branches are migrated from that 26.2 baseline and adjusted for their Paper API; if you find a bug on any version, please [open an issue](https://github.com/nLaykon/Jade/issues).
+YerCache is a PaperMC plugin project and a small framework for building Paper plugins. The intended project version is Minecraft **26.2**. The other version branches are migrated from that 26.2 baseline and adjusted for their Paper API; if you find a bug on any version, please [open an issue](https://github.com/nLaykon/YerCache/issues).
 
 ## Version branches
 

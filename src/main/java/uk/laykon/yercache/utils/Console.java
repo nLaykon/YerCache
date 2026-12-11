@@ -1,4 +1,4 @@
-package uk.laykon.jade.utils;
+package uk.laykon.yercache.utils;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -6,7 +6,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-import uk.laykon.jade.Main;
+import uk.laykon.yercache.Main;
 
 
 //! My goto class for logging and general server messages that i wrote a long time ago lol.

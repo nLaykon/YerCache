@@ -1,8 +1,8 @@
-package uk.laykon.jade.commands;
+package uk.laykon.yercache.commands;
 
 import org.bukkit.command.CommandSender;
-import uk.laykon.jade.autoreg.CommandSource;
-import uk.laykon.jade.autoreg.JCommand;
+import uk.laykon.yercache.autoreg.CommandSource;
+import uk.laykon.yercache.autoreg.JCommand;
 
 public class Ping {
     @JCommand(
