@@ -1,53 +1,35 @@
 # YerCache
 
-YerCache is a PaperMC plugin project and a small framework for building Paper plugins. The intended project version is Minecraft **26.2**. The other version branches are migrated from that 26.2 baseline and adjusted for their Paper API; if you find a bug on any version, please [open an issue](https://github.com/nLaykon/YerCache/issues).
+YerCache is a Paper plugin for making naturally generated loot chests personal to each player. Rather than sharing one generated chest inventory, each player gets their own loot for the same chest, and their inventory is saved so they can return to it later.
 
-## Version branches
+The project is built upon my [Jade template](https://github.com/nLaykon/Jade), which provides the foundation for Paper plugin development and annotation-based registration.
 
-Check out the branch matching your server version:
+## Current features
 
-| Branch | Minecraft / Paper target |
-| --- | --- |
-| `1.21` | 1.21.11 |
-| `1.21.1` | 1.21.1 |
-| `1.21.3`–`1.21.11` | Matching 1.21.x release |
-| `26.1` | 26.1 API line (runs Paper 26.1.2) |
-| `26.1.2` | 26.1.2 |
-| `26.2` | 26.2 (intended project version) |
-| `26.3` | 26.3 |
+- Separate loot inventories for each player opening the same naturally generated chest.
+- Persistent inventory storage in a local SQLite database at `plugins/YerCache/cached-chests.db`. Paper automatically loads the SQLite driver; no database setup is required.
+- Migration of existing `cached-chests.yml` data to SQLite on startup. The old file is kept as `cached-chests.yml.migrated`.
+- Protection against vanilla loot generation and hopper extraction from natural loot chests.
+- Protection against breaking a chest with cached loot for multiple players: only operators can break it, and they must confirm by breaking it again within 10 seconds. Explosions cannot destroy chests with cached loot.
+- Protection against merging a chest containing cached loot with another chest.
+- Developer commands to serialize a held item into a reversible string and reconstruct an item from that string.
 
-Each branch sets its Paper API dependency, `plugin.yml` API version, and Gradle `runServer` version for its target. Paper does not publish an API artifact for Minecraft 1.21.2, and stable Paper API artifacts for 26.4 or 26.4.1 are not available, so those branches are not included.
+## Planned: custom items in loot tables
 
-## Requirements
+Item serialization and reconstruction are currently available as developer utilities; they are not yet connected to loot generation. The longer-term goal is to use this mechanism to inject custom items into loot tables with configurable chances. For example, a Netherite Smithing Template could have a chance to appear in a Nether bridge loot table, rather than being found only in bastion loot.
 
-- Java 25 for Minecraft 26.x branches
-- Java 21 for Minecraft 1.21.x branches
+## Build and run
 
-## Build
-
-Switch to the desired version branch, then build with the Gradle wrapper:
+The current project targets Paper 26.3 and requires Java 25.
 
 ```powershell
-git switch 26.2
 .\gradlew.bat build
 ```
 
-The plugin JAR is written to `build/libs/`. To launch a local Paper test server for the selected branch:
+The plugin JAR is written to `build/libs/`. To start a local Paper test server:
 
 ```powershell
 .\gradlew.bat runServer
 ```
 
-Review and accept Mojang's EULA before running a server. The Gradle run task stores server files in the project's `run/` directory.
-
-## Included features
-
-- Naturally generated loot chests provide separate, persistent loot inventories for each player. Chests with loot saved for multiple players require operator access and a second break attempt within 10 seconds; explosions cannot destroy chests with saved loot.
-- Cached chest inventories are stored in the local `plugins/YerCache/cached-chests.db` SQLite database. Paper loads the SQLite driver automatically; existing `cached-chests.yml` data is migrated on startup.
-- Runtime annotation-based registration for commands, events, tab completion, scheduled tasks, and recipe definitions.
-- A sample `/ping` command with the `/pong` alias, a player join welcome message, and a repeating example task.
-- Toast items and furnace/smoker recipes.
-- Helpers for finding connected block veins and mining them with drops.
-- MiniMessage-based messaging and cached namespaced keys.
-
-The sample classes demonstrate the framework and can be adapted or removed for your plugin.
+Review and accept Mojang's EULA before running a server. Gradle stores the local server files in the project's `run/` directory.
