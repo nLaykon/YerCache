@@ -9,7 +9,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.EventExecutor;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
-import uk.laykon.yercache.recipes.RecipeDefinition;
 
 import java.lang.reflect.*;
 import java.util.*;
@@ -30,8 +29,6 @@ public final class JRegistrar {
         Map<String, List<MethodBinding>> tabHandlers = new HashMap<>();
 
         for (Class<?> clazz : classes) {
-
-            registerRecipes(plugin, clazz);
 
             if (!isInstantiable(clazz)) {
                 continue;
@@ -478,41 +475,5 @@ public final class JRegistrar {
     private record MethodBinding(Object instance, Method method, JCommand commandMeta) {
     }
 
-    private static void registerRecipes(JavaPlugin plugin, Class<?> clazz) {
 
-        for (Field field : clazz.getDeclaredFields()) {
-
-            if (!Modifier.isStatic(field.getModifiers())) {
-                continue;
-            }
-
-            if (!RecipeDefinition.class.isAssignableFrom(field.getType())) {
-                continue;
-            }
-
-            try {
-                field.setAccessible(true);
-
-                RecipeDefinition recipe = (RecipeDefinition) field.get(null);
-
-                if (recipe == null) {
-                    continue;
-                }
-
-                recipe.register(plugin);
-
-                plugin.getLogger().info(
-                        "Registered recipe: "
-                                + clazz.getSimpleName()
-                                + "#"
-                                + field.getName()
-                );
-
-            } catch (IllegalAccessException e) {
-                plugin.getLogger().warning(
-                        "Failed registering recipe: " + field.getName()
-                );
-            }
-        }
-    }
 }
